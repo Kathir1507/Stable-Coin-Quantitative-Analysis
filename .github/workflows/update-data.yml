@@ -2,7 +2,7 @@ name: Update prices
 on:
   workflow_dispatch:
   push:
-    paths: ["scripts/fetch_prices.py"]
+    paths: ["scripts/fetch_prices.py", ".github/workflows/update-data.yml"]
 permissions:
   contents: write
 jobs:
@@ -15,6 +15,7 @@ jobs:
           python-version: "3.13"
       - run: pip install -r scripts/requirements.txt
       - run: python scripts/fetch_prices.py
+      - run: python -m unittest # do not save prices that fail the data checks
       - name: Save prices
         run: |
           git add data/prices.csv
